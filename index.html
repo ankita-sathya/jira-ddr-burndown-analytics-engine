@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira DDR Burndown Analytics Engine</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: Arial, sans-serif;
+        }
+        textarea, button, pre {
+            background-color: #333;
+            color: #d4d4d4;
+            border: none;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            cursor: pointer;
+        }
+        pre {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jira DDR Burndown Analytics Engine</h1>
+    <textarea id="input" rows="10" cols="50">
+{
+    "velocity": 100,
+    "remaining_points": 30,
+    "defects": 5,
+    "total_points": 100
+}
+    </textarea>
+    <button id="run">Run</button>
+    <pre id="output"></pre>
+
+    <script>
+        function calculateSprintBurnDown(velocity, remainingPoints) {
+            return velocity - remainingPoints;
+        }
+
+        function calculateDefectYield(defects, totalPoints) {
+            return totalPoints ? defects / totalPoints : 0;
+        }
+
+        function calculateDDR(defects, totalPoints) {
+            return totalPoints ? defects / totalPoints : 0;
+        }
+
+        function demo() {
+            const input = document.getElementById('input').value;
+            const data = JSON.parse(input);
+            const velocity = data.velocity;
+            const remainingPoints = data.remaining_points;
+            const defects = data.defects;
+            const totalPoints = data.total_points;
+
+            return {
+                "sprint_burn_down": calculateSprintBurnDown(velocity, remainingPoints),
+                "defect_yield": calculateDefectYield(defects, totalPoints),
+                "ddr": calculateDDR(defects, totalPoints)
+            };
+        }
+
+        document.getElementById('run').addEventListener('click', () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        });
+
+        window.onload = () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        };
+    </script>
+</body>
+</html>
